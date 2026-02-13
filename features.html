@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>功能页面 - 智能诊岩</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#165DFF',
+                        secondary: '#36B37E',
+                        neutral: '#F5F7FA',
+                        dark: '#1D2129',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                    boxShadow: {
+                        card: '0 4px 20px rgba(22, 93, 255, 0.08)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .content-auto { content-visibility: auto; }
+            .bg-gradient-medical { background: linear-gradient(135deg, #E0F0FF 0%, #B3D9FF 100%); }
+            .nav-link { position: relative; }
+            .nav-link::after {
+                content: ''; position: absolute; width: 0; height: 2px; bottom: -4px; left: 0;
+                background-color: #165DFF; transition: width 0.3s ease;
+            }
+            .nav-link:hover::after { width: 100%; }
+            .nav-link.active::after { width: 100%; }
+            
+            /* AI文字居中样式 */
+            .ai-text-center {
+                font-family: Arial Black, sans-serif;
+                font-size: 20px;
+                color: #165DFF;
+                font-weight: 900;
+                position: absolute;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+            }
+            
+            /* 浅蓝色渐变背景 */
+            .feature-bg {
+                background: linear-gradient(135deg, #F0F8FF 0%, #E6F7FF 100%);
+                position: relative;
+            }
+        }
+    </style>
+</head>
+<body class="font-sans text-dark bg-white antialiased">
+
+<!-- 导航栏（替换为指定logo） -->
+<header class="sticky top-0 z-50 bg-white/95 backdrop-blur-sm shadow-sm">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between items-center h-20">
+            <div class="flex items-center">
+                <a href="./index.html" class="flex items-center"> <!-- 适配：添加 ./ 相对路径 -->
+                    <!-- 替换为你指定的医疗科技风格logo -->
+                    <div class="w-12 h-12 rounded-full overflow-hidden mr-3 border-2 border-primary/20">
+                        <img src="https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/fe3158df352a43c5bf0b1d4a64918a94.jpg~tplv-a9rns2rl98-image.png?lk3s=8e244e95&rcl=2026020917561296D5DA1B7202641BEEB0&rrcfp=dafada99&x-expires=2086854972&x-signature=xCFmuWYHpezEx8DOH26wh%2Ft7Cec%3D" 
+                             alt="智能诊岩Logo" 
+                             class="w-full h-full object-cover">
+                    </div>
+                    <span class="text-2xl font-bold text-primary">智能诊岩</span>
+                </a>
+            </div>
+            <nav class="hidden md:flex space-x-10">
+                <a href="./index.html" class="nav-link text-dark font-medium hover:text-primary">首页</a> <!-- 适配：添加 ./ 相对路径 -->
+                <a href="./features.html" class="nav-link active text-primary font-medium">功能页面</a> <!-- 适配：添加 ./ 相对路径 -->
+                <a href="./about.html" class="nav-link text-dark font-medium hover:text-primary">关于我们</a> <!-- 适配：添加 ./ 相对路径 -->
+            </nav>
+            <div class="hidden md:block">
+                <a href="./contact.html" class="bg-primary text-white px-6 py-2.5 rounded-lg font-medium hover:bg-primary/90 transition-all">联系我们 <i class="fa fa-arrow-right ml-1"></i></a> <!-- 适配：添加 ./ 相对路径 -->
+            </div>
+            <div class="md:hidden">
+                <button id="mobile-menu-button" class="p-2 text-dark hover:text-primary"><i class="fa fa-bars text-xl"></i></button>
+            </div>
+        </div>
+    </div>
+    <div class="md:hidden hidden bg-white border-t" id="mobile-menu">
+        <div class="container px-4 py-4 space-y-4">
+            <a href="./index.html" class="block px-4 py-3 hover:bg-primary/5 rounded-lg">首页</a> <!-- 适配：添加 ./ 相对路径 -->
+            <a href="./features.html" class="block px-4 py-3 bg-primary/5 text-primary rounded-lg">功能页面</a> <!-- 适配：添加 ./ 相对路径 -->
+            <a href="./about.html" class="block px-4 py-3 hover:bg-primary/5 rounded-lg">关于我们</a> <!-- 适配：添加 ./ 相对路径 -->
+            <a href="./contact.html" class="block w-full bg-primary text-white py-3 rounded-lg text-center">联系我们</a> <!-- 适配：添加 ./ 相对路径 -->
+        </div>
+    </div>
+</header>
+
+<!-- 头部（浅蓝色渐变背景） -->
+<section class="bg-gradient-medical py-16 md:py-24 feature-bg">
+    <div class="container mx-auto px-4 text-center">
+        <span class="inline-block px-4 py-1 bg-primary/10 text-primary rounded-full text-sm mb-4">功能特性</span>
+        <h1 class="text-3xl md:text-4xl font-bold mb-6">全方位病理诊断智能化解决方案</h1>
+        <p class="text-lg text-gray-700 max-w-3xl mx-auto">六大核心功能模块，覆盖病理诊断全流程，提升效率与精准度</p>
+    </div>
+</section>
+
+<!-- 核心功能区（浅蓝色渐变背景） -->
+<section class="py-20 bg-white">
+    <div class="container mx-auto px-4">
+        <div class="max-w-5xl mx-auto space-y-24">
+
+            <!-- 01 病理图像管理 -->
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="feature-bg rounded-2xl p-8">
+                    <span class="inline-block px-4 py-1 bg-primary/10 text-primary rounded-full text-sm mb-4">01</span>
+                    <h2 class="text-3xl font-bold mb-6">病理图像管理</h2>
+                    <p class="text-gray-600 text-lg mb-6">全切片影像数字化存储、快速加载、多倍率浏览、统一管理，支持全院级数据安全共享。</p>
+                    <ul class="space-y-2 mb-8">
+                        <li class="flex items-start"><i class="fa fa-check text-secondary mt-1 mr-2"></i><span>支持 WSI 多格式高速加载</span></li>
+                        <li class="flex items-start"><i class="fa fa-check text-secondary mt-1 mr-2"></i><span>分级权限与安全存储</span></li>
+                        <li class="flex items-start"><i class="fa fa-check text-secondary mt-1 mr-2"></i><span>检索、标注、批量管理一体化</span></li>
+                    </ul>
+                </div>
+                <div class="rounded-2xl overflow-hidden shadow-card h-72">
+                    <img src="https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/bfeb4596a79e4fcdb32638ca1752379b.png~tplv-a9rns2rl98-image.png?lk3s=8e244e95&rcl=20260209170210FBD4CF6781A82D1C0F5A&rrcfp=dafada99&x-expires=2086851731&x-signature=1BARmHgHM17g2yd9w5iBhGIMZl0%3D" 
+                         alt="病理图像管理" 
+                         class="w-full h-full object-cover">
+                </div>
+            </div>
+
+            <!-- 02 AI辅助诊断 -->
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="rounded-2xl overflow-hidden shadow-card h-72">
+                    <img src="https://p9-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/2d84ba65a4c94426aa04d470c3c316c8.png~tplv-a9rns2rl98-image.png?lk3s=8e244e95&rcl=20260209170230E3EFBAF196967B23E422&rrcfp=dafada99&x-expires=2086851750&x-signature=9tw%2BVJNovliI9nJiI2JxTwhUmWc%3D" 
+                         alt="AI辅助诊断" 
+                         class="w-full h-full object-cover">
+                </div>
+                <div class="feature-bg rounded-2xl p-8">
+                    <span class="inline-block px-4 py-1 bg-primary/10 text-primary rounded-full text-sm mb-4">02</span>
+                    <h2 class="text-3xl font-bold mb-6">AI 辅助诊断</h2>
+                    <p class="text-gray-600 text-lg mb-6">AI 智能识别、病灶检测、良恶性预判、异常区域高亮，为医生提供第二阅片意见。</p>
+                    <div class="w-12 h-12 bg-primary/10 rounded-full relative flex items-center justify-center mb-4">
+                        <span class="ai-text-center">AI</span>
+                    </div>
+                    <p class="text-lg font-medium">辅助诊断</p>
+                </div>
+            </div>
+
+            <!-- 03 病例管理系统 -->
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="feature-bg rounded-2xl p-8">
+                    <span class="inline-block px-4 py-1 bg-primary/10 text-primary rounded-full text-sm mb-4">03</span>
+                    <h2 class="text-3xl font-bold mb-6">病例管理系统</h2>
+                    <p class="text-gray-600 text-lg">全流程电子病例、结构化录入、随访追踪、多维度统计，实现诊断流程标准化。</p>
+                </div>
+                <div class="rounded-2xl overflow-hidden shadow-card h-72">
+                    <img src="https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/64b57b071ecc4ee494b0c445b14078a0.png~tplv-a9rns2rl98-image.png?lk3s=8e244e95&rcl=202602091702455904B4AAE0C33121A82E&rrcfp=dafada99&x-expires=2086851765&x-signature=ESJ3xyQb3Aa2SRG6mhGiwbVMSPA%3D" 
+                         alt="病例管理系统" 
+                         class="w-full h-full object-cover">
+                </div>
+            </div>
+
+            <!-- 04 报告生成工具 -->
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="rounded-2xl overflow-hidden shadow-card h-72">
+                    <img src="https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/884183f55e6b4c2fa098a0df20cb8c18.png~tplv-a9rns2rl98-image.png?lk3s=8e244e95&rcl=20260209170320D1FA999599B6EA2464AE&rrcfp=dafada99&x-expires=2086851800&x-signature=LCKQZcu3E9qYlgJfmupa8Ji8pb8%3D" 
+                         alt="报告生成工具" 
+                         class="w-full h-full object-cover">
+                </div>
+                <div class="feature-bg rounded-2xl p-8">
+                    <span class="inline-block px-4 py-1 bg-primary/10 text-primary rounded-full text-sm mb-4">04</span>
+                    <h2 class="text-3xl font-bold mb-6">报告生成工具</h2>
+                    <p class="text-gray-600 text-lg">模板化快速生成、自动提取关键信息、电子签章、合规导出，大幅缩短报告时间。</p>
+                </div>
+            </div>
+
+            <!-- 05 远程协作 -->
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="feature-bg rounded-2xl p-8">
+                    <span class="inline-block px-4 py-1 bg-primary/10 text-primary rounded-full text-sm mb-4">05</span>
+                    <h2 class="text-3xl font-bold mb-6">远程协作</h2>
+                    <p class="text-gray-600 text-lg">跨院会诊、实时标注、专家远程阅片、影像同步查看，打破地域限制。</p>
+                </div>
+                <div class="rounded-2xl overflow-hidden shadow-card h-72">
+                    <img src="https://p26-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/c1f438bf6269455c986ad84a00a582e9.png~tplv-a9rns2rl98-image.png?lk3s=8e244e95&rcl=20260209170304F75A0A10FB68FE1BCF5D&rrcfp=dafada99&x-expires=2086851784&x-signature=o87%2BXpAI4TkdjIhwlcws6bZo158%3D" 
+                         alt="远程协作" 
+                         class="w-full h-full object-cover">
+                </div>
+            </div>
+
+            <!-- 06 培训与教育 -->
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="rounded-2xl overflow-hidden shadow-card h-72">
+                    <img src="https://p9-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/897b34d8ca174abdb22b7f3963d71c4b.png~tplv-a9rns2rl98-image.png?lk3s=8e244e95&rcl=202602091704007066F1B43B62391BFDEB&rrcfp=dafada99&x-expires=2086851840&x-signature=Hed1Gi4dALwHkMKbaFcHKcuE5u8%3D" 
+                         alt="培训与教育" 
+                         class="w-full h-full object-cover">
+                </div>
+                <div class="feature-bg rounded-2xl p-8">
+                    <span class="inline-block px-4 py-1 bg-primary/10 text-primary rounded-full text-sm mb-4">06</span>
+                    <h2 class="text-3xl font-bold mb-6">培训与教育</h2>
+                    <p class="text-gray-600 text-lg">标准化教学库、典型病例库、阅片训练、考核体系，助力病理科能力提升。</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- 页脚 -->
+<footer class="bg-dark text-white py-16">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row justify-between items-center mb-10">
+            <div class="mb-8 md:mb-0">
+                <a href="./index.html" class="flex items-center"> <!-- 适配：添加 ./ 相对路径 -->
+                    <div class="w-10 h-10 rounded-full overflow-hidden mr-3 border border-primary/30">
+                        <img src="https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/a1c0e89ce73b4167bad72fb5ae9de73c.jpg~tplv-a9rns2rl98-image.png?lk3s=8e244e95&rcl=2026020913031667984A247E0D051A783F&rrcfp=dafada99&x-expires=2086837396&x-signature=h1UCKx6e%2BDOUjFwV6GJ2joYwvGw%3D" alt="智能诊岩Logo" class="w-full h-full object-cover">
+                    </div>
+                    <span class="text-2xl font-bold">智能诊岩</span>
+                </a>
+                <p class="text-gray-400 mt-3 max-w-md">用人工智能技术革新病理诊断，让医疗服务更精准、更高效、更普惠</p>
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-8">
+                <div>
+                    <h4 class="text-lg font-medium mb-4">快速链接</h4>
+                    <ul class="space-y-2">
+                        <li><a href="./index.html" class="text-gray-400 hover:text-white transition-colors">首页</a></li> <!-- 适配：添加 ./ 相对路径 -->
+                        <li><a href="./features.html" class="text-gray-400 hover:text-white transition-colors">功能页面</a></li> <!-- 适配：添加 ./ 相对路径 -->
+                        <li><a href="./about.html" class="text-gray-400 hover:text-white transition-colors">关于我们</a></li> <!-- 适配：添加 ./ 相对路径 -->
+                        <li><a href="./contact.html" class="text-gray-400 hover:text-white transition-colors">联系我们</a></li> <!-- 适配：添加 ./ 相对路径 -->
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-medium mb-4">联系方式</h4>
+                    <ul class="space-y-2">
+                        <li class="flex items-center text-gray-400"><i class="fa fa-weixin mr-2"></i> 13667042320</li>
+                        <li class="flex items-center text-gray-400"><i class="fa fa-phone mr-2"></i> 13667042320</li>
+                        <li class="flex items-center text-gray-400"><i class="fa fa-map-marker mr-2"></i> 江西省九江市共青城市</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="border-t border-gray-800 pt-8 text-center text-gray-500 text-sm">
+            <p>© 2025 智能诊岩 All Rights Reserved. 网址：https://pathology-assistant.wegic.app</p>
+        </div>
+    </div>
+</footer>
+
+<script>
+    // 移动端菜单交互 - 适配：保留原有容错逻辑，无需额外修改
+    const btn = document.getElementById('mobile-menu-button');
+    const menu = document.getElementById('mobile-menu');
+    btn?.addEventListener('click', () => menu.classList.toggle('hidden'));
+</script>
+</body>
+</html>

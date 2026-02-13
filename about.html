@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>关于我们 - 智能诊岩</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#165DFF',
+                        secondary: '#36B37E',
+                        neutral: '#F5F7FA',
+                        dark: '#1D2129',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                    boxShadow: {
+                        'card': '0 4px 20px rgba(22, 93, 255, 0.08)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .content-auto {
+                content-visibility: auto;
+            }
+            .bg-gradient-medical {
+                background: linear-gradient(135deg, #E0F0FF 0%, #B3D9FF 100%);
+            }
+            .nav-link {
+                position: relative;
+            }
+            .nav-link::after {
+                content: '';
+                position: absolute;
+                width: 0;
+                height: 2px;
+                bottom: -4px;
+                left: 0;
+                background-color: #165DFF;
+                transition: width 0.3s ease;
+            }
+            .nav-link:hover::after {
+                width: 100%;
+            }
+            .nav-link.active::after {
+                width: 100%;
+            }
+            /* AI字体样式：居中 + 大小匹配图标 */
+            .ai-text {
+                font-family: 'Arial Black', sans-serif;
+                font-size: 1.2em; /* 和图标大小一致 */
+                color: #165DFF;
+                font-weight: 900;
+                position: absolute;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+                z-index: 1;
+            }
+        }
+    </style>
+</head>
+<body class="font-sans text-dark bg-white antialiased">
+<!-- 导航栏 -->
+<header class="sticky top-0 z-50 bg-white/95 backdrop-blur-sm shadow-sm">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between items-center h-20">
+            <div class="flex items-center">
+                <a href="./index.html" class="flex items-center"> <!-- 适配：添加 ./ 相对路径 -->
+                    <div class="w-12 h-12 rounded-full overflow-hidden mr-3 border-2 border-primary/20 shadow-sm">
+                        <img src="https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/a1c0e89ce73b4167bad72fb5ae9de73c.jpg~tplv-a9rns2rl98-image.png?lk3s=8e244e95&rcl=2026020913031667984A247E0D051A783F&rrcfp=dafada99&x-expires=2086837396&x-signature=h1UCKx6e%2BDOUjFwV6GJ2joYwvGw%3D" alt="智能诊岩Logo" class="w-full h-full object-cover">
+                    </div>
+                    <span class="text-2xl font-bold text-primary tracking-tight">智能诊岩</span>
+                </a>
+            </div>
+
+            <nav class="hidden md:flex space-x-10">
+                <a href="./index.html" class="nav-link text-dark font-medium hover:text-primary transition-colors">首页</a> <!-- 适配：添加 ./ 相对路径 -->
+                <a href="./features.html" class="nav-link text-dark font-medium hover:text-primary transition-colors">功能页面</a> <!-- 适配：添加 ./ 相对路径 -->
+                <a href="./about.html" class="nav-link active text-primary font-medium">关于我们</a> <!-- 适配：添加 ./ 相对路径 -->
+            </nav>
+
+            <div class="hidden md:block">
+                <a href="./contact.html" class="bg-primary text-white px-6 py-2.5 rounded-lg font-medium hover:bg-primary/90 hover:shadow-lg transition-all duration-300 transform hover:-translate-y-0.5"> <!-- 适配：添加 ./ 相对路径 -->
+                    联系我们 <i class="fa fa-arrow-right ml-1 text-sm"></i>
+                </a>
+            </div>
+
+            <div class="md:hidden">
+                <button type="button" class="text-dark hover:text-primary p-2 rounded-full hover:bg-primary/5 transition-colors" id="mobile-menu-button">
+                    <i class="fa fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="md:hidden hidden bg-white border-t border-gray-100 shadow-lg" id="mobile-menu">
+        <div class="container mx-auto px-4 py-4 space-y-4">
+            <a href="./index.html" class="block py-3 px-4 text-dark font-medium hover:bg-primary/5 rounded-lg transition-colors">首页</a> <!-- 适配：添加 ./ 相对路径 -->
+            <a href="./features.html" class="block py-3 px-4 text-dark font-medium hover:bg-primary/5 rounded-lg transition-colors">功能页面</a> <!-- 适配：添加 ./ 相对路径 -->
+            <a href="./about.html" class="block py-3 px-4 bg-primary/5 text-primary font-medium rounded-lg">关于我们</a> <!-- 适配：添加 ./ 相对路径 -->
+            <a href="./contact.html" class="block w-full bg-primary text-white px-6 py-3 rounded-lg font-medium text-center hover:bg-primary/90 transition-colors shadow-md mt-2"> <!-- 适配：添加 ./ 相对路径 -->
+                联系我们 <i class="fa fa-arrow-right ml-1"></i>
+            </a>
+        </div>
+    </div>
+</header>
+
+<!-- 头部 -->
+<section class="bg-gradient-medical py-16 md:py-20">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-4xl mx-auto text-center">
+            <span class="inline-block px-4 py-1 bg-primary/10 text-primary rounded-full text-sm font-medium mb-4">企业介绍</span>
+            <h1 class="text-3xl md:text-4xl font-bold mb-6">关于智能诊岩</h1>
+            <p class="text-gray-600 text-lg">用人工智能技术革新病理诊断，让医疗服务更精准、更高效、更普惠</p>
+        </div>
+    </div>
+</section>
+
+<!-- 内容 -->
+<section class="py-20 bg-white">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-5xl mx-auto">
+            <div class="mb-16">
+                <div class="bg-white rounded-2xl shadow-card p-10 border border-gray-100">
+                    <div class="w-20 h-20 bg-primary/10 rounded-full flex items-center justify-center mb-8 mx-auto shadow-sm">
+                        <i class="fa fa-building text-primary text-3xl"></i>
+                    </div>
+                    <div class="prose max-w-none text-gray-700">
+                        <p class="text-xl mb-6 leading-relaxed">我们致力于用人工智能技术革新病理诊断，让医疗服务更精准、更高效、更普惠。</p>
+                        <p class="text-lg mb-6 leading-relaxed">智能诊岩是一家专注于病理诊断人工智能技术的创新型企业。我们深耕医疗健康领域，结合深度学习、计算机视觉等前沿技术，为医疗机构提供专业的病理诊断AI SaaS平台。</p>
+                        <p class="text-lg leading-relaxed">我们的产品覆盖病理图像管理、AI辅助诊断、病例管理系统、报告生成工具、远程协作、培训与教育六大核心功能模块，全面赋能医疗机构的病理诊断工作流程，显著提升诊断效率与精准度。</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16">
+                <div class="bg-neutral rounded-2xl p-8 text-center hover:bg-white hover:shadow-card transition-all duration-300 border border-gray-100">
+                    <div class="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mb-6 mx-auto shadow-sm">
+                        <i class="fa fa-bullseye text-primary text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">更精准</h3>
+                    <p class="text-gray-600 text-lg">AI辅助诊断提升病理诊断准确率，减少漏诊误诊，为患者提供更可靠的诊断结果</p>
+                </div>
+                <div class="bg-neutral rounded-2xl p-8 text-center hover:bg-white hover:shadow-card transition-all duration-300 border border-gray-100">
+                    <div class="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mb-6 mx-auto shadow-sm">
+                        <i class="fa fa-bolt text-primary text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">更高效</h3>
+                    <p class="text-gray-600 text-lg">全流程数字化管理，大幅缩短诊断周期，提升病理科整体工作效率</p>
+                </div>
+                <div class="bg-neutral rounded-2xl p-8 text-center hover:bg-white hover:shadow-card transition-all duration-300 border border-gray-100">
+                    <div class="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mb-6 mx-auto shadow-sm">
+                        <i class="fa fa-globe text-primary text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">更普惠</h3>
+                    <p class="text-gray-600 text-lg">远程协作打破地域限制，共享优质医疗资源，让基层医院也能获得顶级诊断水平</p>
+                </div>
+            </div>
+
+            <!-- 六大核心功能模块 —— 仅修改AI辅助诊断处 -->
+            <div class="bg-primary/5 rounded-2xl p-10 border border-primary/10">
+                <h3 class="text-2xl font-bold mb-8 text-center">六大核心功能模块</h3>
+                <div class="grid grid-cols-2 md:grid-cols-3 gap-6">
+                    <div class="bg-white rounded-xl p-6 text-center shadow-sm hover:shadow-md transition-shadow">
+                        <div class="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fa fa-database text-primary text-xl"></i>
+                        </div>
+                        <p class="text-lg font-medium">病理图像管理</p>
+                    </div>
+                    
+                    <!-- 最终版：AI字居中 + 大小匹配图标 -->
+                    <div class="bg-white rounded-xl p-6 text-center shadow-sm hover:shadow-md transition-shadow">
+                        <div class="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4 relative">
+                            <span class="ai-text">AI</span>
+                        </div>
+                        <p class="text-lg font-medium">辅助诊断</p>
+                    </div>
+
+                    <div class="bg-white rounded-xl p-6 text-center shadow-sm hover:shadow-md transition-shadow">
+                        <div class="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fa fa-user-md text-primary text-xl"></i>
+                        </div>
+                        <p class="text-lg font-medium">病例管理系统</p>
+                    </div>
+                    <div class="bg-white rounded-xl p-6 text-center shadow-sm hover:shadow-md transition-shadow">
+                        <div class="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fa fa-file-text-o text-primary text-xl"></i>
+                        </div>
+                        <p class="text-lg font-medium">报告生成工具</p>
+                    </div>
+                    <div class="bg-white rounded-xl p-6 text-center shadow-sm hover:shadow-md transition-shadow">
+                        <div class="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fa fa-comments-o text-primary text-xl"></i>
+                        </div>
+                        <p class="text-lg font-medium">远程协作</p>
+                    </div>
+                    <div class="bg-white rounded-xl p-6 text-center shadow-sm hover:shadow-md transition-shadow">
+                        <div class="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fa fa-graduation-cap text-primary text-xl"></i>
+                        </div>
+                        <p class="text-lg font-medium">培训与教育</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="py-16 bg-neutral">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-5xl mx-auto text-center mb-12">
+            <h2 class="text-3xl font-bold mb-4">我们的核心优势</h2>
+            <p class="text-gray-600 text-lg">技术创新驱动，专业医疗赋能</p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <div class="bg-white rounded-2xl p-8 shadow-card border border-gray-100">
+                <div class="flex items-start">
+                    <div class="w-12 h-12 bg-secondary/10 rounded-full flex items-center justify-center mr-4 flex-shrink-0">
+                        <i class="fa fa-code text-secondary text-xl"></i>
+                    </div>
+                    <div>
+                        <h4 class="text-xl font-bold mb-2">技术领先</h4>
+                        <p class="text-gray-600">基于深度学习和计算机视觉的前沿算法，模型准确率行业领先，持续迭代优化</p>
+                    </div>
+                </div>
+            </div>
+            <div class="bg-white rounded-2xl p-8 shadow-card border border-gray-100">
+                <div class="flex items-start">
+                    <div class="w-12 h-12 bg-secondary/10 rounded-full flex items-center justify-center mr-4 flex-shrink-0">
+                        <i class="fa fa-heartbeat text-secondary text-xl"></i>
+                    </div>
+                    <div>
+                        <h4 class="text-xl font-bold mb-2">医疗专业</h4>
+                        <p class="text-gray-600">深度结合病理诊断临床需求，由资深病理专家参与产品设计和验证</p>
+                    </div>
+                </div>
+            </div>
+            <div class="bg-white rounded-2xl p-8 shadow-card border border-gray-100">
+                <div class="flex items-start">
+                    <div class="w-12 h-12 bg-secondary/10 rounded-full flex items-center justify-center mr-4 flex-shrink-0">
+                        <i class="fa fa-shield text-secondary text-xl"></i>
+                    </div>
+                    <div>
+                        <h4 class="text-xl font-bold mb-2">安全可靠</h4>
+                        <p class="text-gray-600">符合医疗数据安全规范，多重加密保障数据安全，支持国产化部署</p>
+                    </div>
+                </div>
+            </div>
+            <div class="bg-white rounded-2xl p-8 shadow-card border border-gray-100">
+                <div class="flex items-start">
+                    <div class="w-12 h-12 bg-secondary/10 rounded-full flex items-center justify-center mr-4 flex-shrink-0">
+                        <i class="fa fa-users text-secondary text-xl"></i>
+                    </div>
+                    <div>
+                        <h4 class="text-xl font-bold mb-2">服务完善</h4>
+                        <p class="text-gray-600">7×24小时技术支持，专业的实施和培训团队，确保产品落地见效</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 页脚 -->
+<footer class="bg-dark text-white py-16">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row justify-between items-center mb-10">
+            <div class="mb-8 md:mb-0">
+                <a href="./index.html" class="flex items-center"> <!-- 适配：添加 ./ 相对路径 -->
+                    <div class="w-10 h-10 rounded-full overflow-hidden mr-3 border border-primary/30">
+                        <img src="https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/a1c0e89ce73b4167bad72fb5ae9de73c.jpg~tplv-a9rns2rl98-image.png?lk3s=8e244e95&rcl=2026020913031667984A247E0D051A783F&rrcfp=dafada99&x-expires=2086837396&x-signature=h1UCKx6e%2BDOUjFwV6GJ2joYwvGw%3D" alt="智能诊岩Logo" class="w-full h-full object-cover">
+                    </div>
+                    <span class="text-2xl font-bold">智能诊岩</span>
+                </a>
+                <p class="text-gray-400 mt-3 max-w-md">用人工智能技术革新病理诊断，让医疗服务更精准、更高效、更普惠</p>
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-8">
+                <div>
+                    <h4 class="text-lg font-medium mb-4">快速链接</h4>
+                    <ul class="space-y-2">
+                        <li><a href="./index.html" class="text-gray-400 hover:text-white transition-colors">首页</a></li> <!-- 适配：添加 ./ 相对路径 -->
+                        <li><a href="./features.html" class="text-gray-400 hover:text-white transition-colors">功能页面</a></li> <!-- 适配：添加 ./ 相对路径 -->
+                        <li><a href="./about.html" class="text-gray-400 hover:text-white transition-colors">关于我们</a></li> <!-- 适配：添加 ./ 相对路径 -->
+                        <li><a href="./contact.html" class="text-gray-400 hover:text-white transition-colors">联系我们</a></li> <!-- 适配：添加 ./ 相对路径 -->
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-medium mb-4">联系方式</h4>
+                    <ul class="space-y-2">
+                        <li class="flex items-center text-gray-400"><i class="fa fa-weixin mr-2"></i> 13667042320</li>
+                        <li class="flex items-center text-gray-400"><i class="fa fa-phone mr-2"></i> 13667042320</li>
+                        <li class="flex items-center text-gray-400"><i class="fa fa-map-marker mr-2"></i> 江西省九江市共青城市</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="border-t border-gray-800 pt-8 text-center text-gray-500 text-sm">
+            <p>© 2025 智能诊岩 All Rights Reserved. 网址：https://pathology-assistant.wegic.app</p>
+        </div>
+    </div>
+</footer>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const mobileMenuButton = document.getElementById('mobile-menu-button');
+    const mobileMenu = document.getElementById('mobile-menu');
+    if(mobileMenuButton && mobileMenu){
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+            const icon = mobileMenuButton.querySelector('i');
+            if(mobileMenu.classList.contains('hidden')){
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+            }else{
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-times');
+            }
+        });
+    }
+    window.addEventListener('scroll', () => {
+        const header = document.querySelector('header');
+        if(header){
+            if(window.scrollY > 50){
+                header.classList.add('shadow-md');
+                header.classList.remove('shadow-sm');
+            }else{
+                header.classList.remove('shadow-md');
+                header.classList.add('shadow-sm');
+            }
+        }
+    });
+});
+</script>
+</body>
+</html>

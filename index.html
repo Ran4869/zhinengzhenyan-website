@@ -4,8 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>智能诊岩 - 病理诊断AI SaaS平台</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+   <script src="https://cdn.tailwindcss.com"></script>
+<link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
     <script>
         tailwind.config = {
             theme: {
@@ -152,91 +152,170 @@
         </div>
     </section>
 
-    <!-- 核心功能模块 -->
-    <section class="py-20 bg-white">
-        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center mb-16">
-                <span class="inline-block px-4 py-1 bg-primary/10 text-primary rounded-full text-sm font-medium mb-4">核心能力</span>
-                <h2 class="text-3xl md:text-4xl font-bold mb-6">六大核心功能</h2>
-                <p class="text-gray-600 max-w-2xl mx-auto text-lg">
-                    构建完整的病理诊断智能化体系，全方位提升诊疗效率
-                </p>
+    <!-- 行业痛点&项目背景模块 -->
+<section class="py-20 bg-white">
+  <div class="container mx-auto px-4">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+      <div>
+        <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-6">聚焦病理诊断行业核心痛点</h2>
+        <p class="text-lg text-gray-600 mb-8">我国病理医疗资源供需严重失衡，成为精准医疗发展的核心瓶颈，也是我们项目的立项初心</p>
+        <div class="space-y-6">
+          <div class="flex items-start">
+            <div class="bg-blue-100 rounded-full p-2 mt-1 mr-4">
+              <i class="fa fa-user-md text-blue-600"></i>
             </div>
-
-            <!-- 功能卡片网格 -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
-                <!-- 功能1：病理图像管理 -->
-                <div class="bg-white rounded-2xl shadow-card p-8 card-hover border border-gray-100">
-                    <div class="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mb-6 shadow-sm">
-                        <i class="fa fa-database text-primary text-2xl"></i>
-                    </div>
-                    <h3 class="text-xl font-semibold mb-4 text-left">病理图像管理</h3>
-                    <p class="text-gray-600 text-left leading-relaxed">
-                        实现病理图像的数字化集中存储与管理，确保图像数据的安全。
-                    </p>
-                </div>
-
-                <!-- 功能2：AI辅助诊断 - 圆框内添加AI图标 -->
-                <div class="bg-white rounded-2xl shadow-card p-8 card-hover border border-gray-100">
-                    <div class="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mb-6 shadow-sm">
-                        <!-- AI图标 + 显微镜图标 组合，放在浅蓝色圆框内 -->
-                        <div class="flex items-center justify-center">
-                            <span class="ai-text absolute text-lg">AI</span>
-                            <i class="fa fa-microscope text-primary text-2xl"></i>
-                        </div>
-                    </div>
-                    <h3 class="text-xl font-semibold mb-4 text-left">辅助诊断</h3>
-                    <p class="text-gray-600 text-left leading-relaxed">
-                        作为医生的“第二双眼睛”，提升诊断的精准度与效率。
-                    </p>
-                </div>
-
-                <!-- 功能3：病例管理系统 -->
-                <div class="bg-white rounded-2xl shadow-card p-8 card-hover border border-gray-100">
-                    <div class="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mb-6 shadow-sm">
-                        <i class="fa fa-user-md text-primary text-2xl"></i>
-                    </div>
-                    <h3 class="text-xl font-semibold mb-4 text-left">病例管理系统</h3>
-                    <p class="text-gray-600 text-left leading-relaxed">
-                        将患者信息、病理图像、诊断记录等进行结构化关联与管理，优化诊断工作流程。
-                    </p>
-                </div>
-
-                <!-- 功能4：报告生成工具 -->
-                <div class="bg-white rounded-2xl shadow-card p-8 card-hover border border-gray-100">
-                    <div class="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mb-6 shadow-sm">
-                        <i class="fa fa-file-text-o text-primary text-2xl"></i>
-                    </div>
-                    <h3 class="text-xl font-semibold mb-4 text-left">报告生成工具</h3>
-                    <p class="text-gray-600 text-left leading-relaxed">
-                        快速生成规范化的诊断报告，大幅减少医生重复性工作，降低人为错误。
-                    </p>
-                </div>
-
-                <!-- 功能5：远程协作 -->
-                <div class="bg-white rounded-2xl shadow-card p-8 card-hover border border-gray-100">
-                    <div class="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mb-6 shadow-sm">
-                        <i class="fa fa-comments-o text-primary text-2xl"></i>
-                    </div>
-                    <h3 class="text-xl font-semibold mb-4 text-left">远程协作</h3>
-                    <p class="text-gray-600 text-left leading-relaxed">
-                        实现专家医生资源的跨地域共享，有助于复杂病例的会诊与知识交流。
-                    </p>
-                </div>
-
-                <!-- 功能6：培训与教育 -->
-                <div class="bg-white rounded-2xl shadow-card p-8 card-hover border border-gray-100">
-                    <div class="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mb-6 shadow-sm">
-                        <i class="fa fa-graduation-cap text-primary text-2xl"></i>
-                    </div>
-                    <h3 class="text-xl font-semibold mb-4 text-left">培训与教育</h3>
-                    <p class="text-gray-600 text-left leading-relaxed">
-                        为病理医生提供一个包含典型病例和AI分析的学习平台，加速其成长。
-                    </p>
-                </div>
+            <div>
+              <h4 class="text-xl font-bold text-gray-900 mb-2">病理医生缺口超4万人</h4>
+              <p class="text-gray-600">全国注册病理医生不足2万人，每10万人口仅拥有1.4名病理医生，远低于国际标准。</p>
             </div>
+          </div>
+          <div class="flex items-start">
+            <div class="bg-blue-100 rounded-full p-2 mt-1 mr-4">
+              <i class="fa fa-hospital-o text-blue-600"></i>
+            </div>
+            <div>
+              <h4 class="text-xl font-bold text-gray-900 mb-2">基层诊断能力薄弱</h4>
+              <p class="text-gray-600">基层医院病理科配置不足，诊断准确率低于60%，大量患者需跨地域就医，加剧看病难问题。</p>
+            </div>
+          </div>
+          <div class="flex items-start">
+            <div class="bg-blue-100 rounded-full p-2 mt-1 mr-4">
+              <i class="fa fa-clock-o text-blue-600"></i>
+            </div>
+            <div>
+              <h4 class="text-xl font-bold text-gray-900 mb-2">医生工作负荷过载</h4>
+              <p class="text-gray-600">资深病理医生日均需阅片上百张，重复性工作占比超60%，易因疲劳出现诊断误差。</p>
+            </div>
+          </div>
         </div>
-    </section>
+      </div>
+      <div class="rounded-2xl overflow-hidden shadow-lg">
+        <img src="images/c404338d9d12a0a8ef1d7c40cbb7442b.jpg" alt="病理医生工作场景" class="w-full h-full object-cover">
+      </div>
+    </div>
+  </div>
+</section>
+
+    <!-- 核心功能模块 -->
+    <!-- 六大核心功能板块 带图版 -->
+<section class="py-20 bg-gray-50">
+  <div class="container mx-auto px-4">
+    <div class="text-center mb-16">
+      <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">六大核心功能</h2>
+      <p class="text-lg text-gray-600 max-w-3xl mx-auto">构建完整的病理诊断智能化体系，全方位提升诊疗效率，为病理医生打造全流程得力助手</p>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+      <!-- 功能1：病理图像管理 -->
+      <div class="bg-white rounded-xl shadow-sm hover:shadow-md transition-shadow p-6">
+        <div class="w-full h-48 rounded-lg overflow-hidden mb-6">
+          <img src="images/71a39ae87df8fcee638209a5e6018f42.jpg" alt="病理图像管理" class="w-full h-full object-cover">
+        </div>
+        <div class="flex items-center mb-4">
+          <i class="fa fa-database text-2xl text-blue-600 mr-3"></i>
+          <h3 class="text-xl font-bold text-gray-900">病理图像管理</h3>
+        </div>
+        <p class="text-gray-600">实现病理切片全画幅图像的数字化集中存储、无损压缩与高速调取，兼容主流数字切片扫描仪格式，分级权限管理确保医疗数据全生命周期安全合规。</p>
+      </div>
+
+      <!-- 功能2：AI辅助诊断 -->
+      <div class="bg-white rounded-xl shadow-sm hover:shadow-md transition-shadow p-6">
+        <div class="w-full h-48 rounded-lg overflow-hidden mb-6">
+          <img src="images/a70b27be1b4511345aaabfa829629475.jpg" alt="AI辅助诊断" class="w-full h-full object-cover">
+        </div>
+        <div class="flex items-center mb-4">
+          <i class="fa fa-brain text-2xl text-blue-600 mr-3"></i>
+          <h3 class="text-xl font-bold text-gray-900">AI辅助诊断</h3>
+        </div>
+        <p class="text-gray-600">基于深度学习模型，实现细胞异常区域自动识别、病灶定位与良恶性初筛，作为医生的“第二双眼睛”，标记可疑视野，降低漏诊误诊风险，提升诊断效率3倍以上。</p>
+      </div>
+
+      <!-- 功能3：病例管理系统 -->
+      <div class="bg-white rounded-xl shadow-sm hover:shadow-md transition-shadow p-6">
+        <div class="w-full h-48 rounded-lg overflow-hidden mb-6">
+          <img src="images/122ecfcce536a8e9fdd0ddc736e15661.jpg" alt="病例管理系统" class="w-full h-full object-cover">
+        </div>
+        <div class="flex items-center mb-4">
+          <i class="fa fa-folder-open text-2xl text-blue-600 mr-3"></i>
+          <h3 class="text-xl font-bold text-gray-900">病例管理系统</h3>
+        </div>
+        <p class="text-gray-600">将患者基本信息、病理切片图像、AI分析结果、医生诊断记录、随访数据进行结构化关联存储，支持多维度检索与病例归档，优化诊断全流程工作流。</p>
+      </div>
+
+      <!-- 功能4：报告生成工具 -->
+      <div class="bg-white rounded-xl shadow-sm hover:shadow-md transition-shadow p-6">
+        <div class="w-full h-48 rounded-lg overflow-hidden mb-6">
+          <img src="images/0adbd90c8e0cd9826bc18c9f26137257.jpg" alt="报告生成工具" class="w-full h-full object-cover">
+        </div>
+        <div class="flex items-center mb-4">
+          <i class="fa fa-file-text text-2xl text-blue-600 mr-3"></i>
+          <h3 class="text-xl font-bold text-gray-900">报告生成工具</h3>
+        </div>
+        <p class="text-gray-600">内置符合国家病理诊断规范的报告模板，自动同步患者信息、AI分析数据与病灶标注，支持医生在线编辑，一键生成规范化诊断报告，减少80%重复性文书工作。</p>
+      </div>
+
+      <!-- 功能5：远程协作 -->
+      <div class="bg-white rounded-xl shadow-sm hover:shadow-md transition-shadow p-6">
+        <div class="w-full h-48 rounded-lg overflow-hidden mb-6">
+          <img src="images/f0d77a122692eced3f9d935aed3edb0b.jpg" alt="远程协作" class="w-full h-full object-cover">
+        </div>
+        <div class="flex items-center mb-4">
+          <i class="fa fa-users text-2xl text-blue-600 mr-3"></i>
+          <h3 class="text-xl font-bold text-gray-900">远程协作</h3>
+        </div>
+        <p class="text-gray-600">实现专家资源跨地域共享，支持复杂病例在线申请会诊、切片同步浏览、实时标注与意见交流，打破地域壁垒，让基层医院也能对接顶级病理专家资源。</p>
+      </div>
+
+      <!-- 功能6：培训与教育 -->
+      <div class="bg-white rounded-xl shadow-sm hover:shadow-md transition-shadow p-6">
+        <div class="w-full h-48 rounded-lg overflow-hidden mb-6">
+          <img src="images/802ac76805f777ef2b3ef1aa06d7c2d8.jpg" alt="培训与教育" class="w-full h-full object-cover">
+        </div>
+        <div class="flex items-center mb-4">
+          <i class="fa fa-graduation-cap text-2xl text-blue-600 mr-3"></i>
+          <h3 class="text-xl font-bold text-gray-900">培训与教育</h3>
+        </div>
+        <p class="text-gray-600">搭建病理医生专属学习平台，内置万级典型病例库、标注切片、AI分析对照案例与线上考核体系，为青年医生、医学生提供沉浸式成长路径，缩短培养周期。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 核心应用场景模块 -->
+<section class="py-20 bg-white">
+  <div class="container mx-auto px-4">
+    <div class="text-center mb-16">
+      <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">全场景落地应用</h2>
+      <p class="text-lg text-gray-600 max-w-3xl mx-auto">适配不同医疗机构的核心需求，让AI病理诊断能力覆盖医疗全场景</p>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+      <!-- 场景1：基层医疗机构 -->
+      <div class="bg-gray-50 rounded-xl p-8 hover:bg-blue-50 transition-colors">
+        <div class="w-16 h-16 bg-blue-600 rounded-full flex items-center justify-center mb-6 mx-auto">
+          <i class="fa fa-hospital text-white text-2xl"></i>
+        </div>
+        
+        <h3 class="text-xl font-bold text-gray-900 text-center mb-4">基层医疗机构</h3>
+        <p class="text-gray-600 text-center">补齐基层病理诊断能力短板，实现初筛本地化，减少患者异地就医，助力分级诊疗政策落地。</p>
+      </div>
+      <!-- 场景2：三甲医院病理科 -->
+      <div class="bg-gray-50 rounded-xl p-8 hover:bg-blue-50 transition-colors">
+        <div class="w-16 h-16 bg-blue-600 rounded-full flex items-center justify-center mb-6 mx-auto">
+          <i class="fa fa-stethoscope text-white text-2xl"></i>
+        </div>
+        <h3 class="text-xl font-bold text-gray-900 text-center mb-4">三甲医院病理科</h3>
+        <p class="text-gray-600 text-center">提升诊断效率，自动化完成初筛与常规病例诊断，让资深医生聚焦复杂病例研究与疑难会诊。</p>
+      </div>
+      <!-- 场景3：医学院校&培训机构 -->
+      <div class="bg-gray-50 rounded-xl p-8 hover:bg-blue-50 transition-colors">
+        <div class="w-16 h-16 bg-blue-600 rounded-full flex items-center justify-center mb-6 mx-auto">
+          <i class="fa fa-book text-white text-2xl"></i>
+        </div>
+        <h3 class="text-xl font-bold text-gray-900 text-center mb-4">医学院校&培训机构</h3>
+        <p class="text-gray-600 text-center">提供标准化教学病例库与实操平台，搭配AI辅助讲解，加速病理专业人才的系统化培养。</p>
+      </div>
+    </div>
+  </div>
+</section>
 
     <!-- 价值主张 -->
     <section class="py-20 bg-neutral">
